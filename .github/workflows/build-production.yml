@@ -1,0 +1,98 @@
+name: Build Static Production Package
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-production-zip:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Type-check and build production dist
+        run: npm run build
+
+      - name: Package countertops-production.zip from dist
+        run: |
+          python3 - <<'EOF'
+          import os
+          import zipfile
+
+          dist_dir = "dist"
+          out_zip = "countertops-production.zip"
+
+          if os.path.exists(out_zip):
+              os.remove(out_zip)
+
+          excluded_aistudio_files = {
+              "5f6fbfaf1cdb356c757ee5b206a39090_89052cb8.webp",
+          }
+
+          with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+              for root, dirs, files in os.walk(dist_dir):
+                  rel_root = os.path.relpath(root, dist_dir)
+                  # Do not include dist/src copy in the static deployment archive
+                  if rel_root == "src" or rel_root.startswith("src" + os.sep):
+                      dirs[:] = []
+                      continue
+                  for filename in sorted(files):
+                      full_path = os.path.join(root, filename)
+                      arcname = filename if rel_root == "." else os.path.join(rel_root, filename)
+                      arc_posix = arcname.replace(os.sep, "/")
+                      if arc_posix.startswith("assets/aistudio/"):
+                          if filename.startswith("image_") or filename in excluded_aistudio_files:
+                              continue
+                      zf.write(full_path, arc_posix)
+          EOF
+
+      - name: Verify ZIP structure
+        run: |
+          python3 - <<'EOF'
+          import zipfile
+
+          with zipfile.ZipFile("countertops-production.zip", "r") as zf:
+              names = zf.namelist()
+              assert "index.html" in names, "Missing index.html at ZIP root"
+              assert ".htaccess" in names, "Missing .htaccess at ZIP root"
+              assert any(n.startswith("assets/") and n.endswith(".js") for n in names), "Missing compiled JS in assets/"
+              assert any(n.startswith("assets/") and n.endswith(".css") for n in names), "Missing compiled CSS in assets/"
+              assert not any(n.startswith("src/") or n.startswith("node_modules/") or n == "package.json" or n.endswith(".ts") or n.endswith(".tsx") for n in names), "Unexpected source file in ZIP"
+              print("Verified ZIP entries:", len(names))
+              for n in names:
+                  print(" -", n)
+          EOF
+
+      - name: Upload countertops-production.zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: countertops-production
+          path: countertops-production.zip
+          retention-days: 30
+
+      - name: Publish countertops-production.zip to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view production-latest >/dev/null 2>&1; then
+            gh release upload production-latest countertops-production.zip --clobber
+          else
+            gh release create production-latest countertops-production.zip \
+              --title "DL Countertops LLC — Production Build" \
+              --notes "Ready-to-upload static production archive for https://countertops.pkgator.com/ (extract directly into /public_html/countertops/ via cPanel File Manager)."
+          fi

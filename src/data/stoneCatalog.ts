@@ -79,7 +79,18 @@ export interface TestimonialItem {
   projectContext: string;
 }
 
-export const SUPPLIED_LOGO_URL = `${import.meta.env.BASE_URL}assets/aistudio/imgi_5_677576668031_454df8ad.webp`;
+export const getPublicAssetUrl = (assetPath: string): string => {
+  const winBase =
+    typeof window !== 'undefined'
+      ? (window as unknown as { __DL_ASSET_BASE__?: string }).__DL_ASSET_BASE__
+      : undefined;
+  const base = winBase || import.meta.env.BASE_URL;
+  return `${base}${assetPath.replace(/^\/+/, '')}`;
+};
+
+export const SUPPLIED_LOGO_URL = getPublicAssetUrl(
+  'assets/aistudio/imgi_5_677576668031_454df8ad.webp'
+);
 
 export const IMG_CALACATTA_KITCHEN = imgCalacattaKitchen;
 export const IMG_NERO_BATH = imgNeroBath;

@@ -1,6 +1,6 @@
 import React from 'react';
 import { MessageCircle, MapPin, Phone, Clock, Layers } from 'lucide-react';
-import { PageView, SUPPLIED_LOGO_URL } from '../data/stoneCatalog';
+import { getPublicAssetUrl, PageView, SUPPLIED_LOGO_URL } from '../data/stoneCatalog';
 
 interface FooterProps {
   onNavigate: (page: PageView, sectionId?: string) => void;
@@ -143,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({
             <p>© {new Date().getFullYear()} DL Countertops LLC. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-6">
               <a
-                href={`${import.meta.env.BASE_URL}dl-countertops-elementor-template.json`}
+                href={getPublicAssetUrl('dl-countertops-elementor-template.json')}
                 download="dl-countertops-elementor-template.json"
                 className="inline-flex items-center gap-1.5 text-[#E6C77A] hover:text-[#FFFFFF] transition-colors"
               >

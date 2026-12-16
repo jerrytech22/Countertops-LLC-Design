@@ -1,3 +1,10 @@
+import imgCalacattaKitchen from '../assets/images/hero_calacatta_kitchen_1797437457844.jpg';
+import imgNeroBath from '../assets/images/hero_nero_marquina_bath_1797437458754.jpg';
+import imgTajQuartzite from '../assets/images/hero_taj_mahal_quartzite_1797437457861.jpg';
+import imgSlabGallery from '../assets/images/hero_stone_slab_gallery_1797437460963.jpg';
+import imgGraniteDetail from '../assets/images/stone_granite_detail_1797437457688.jpg';
+import imgPorcelainMonolith from '../assets/images/stone_porcelain_monolith_1797437461828.jpg';
+
 export type PageView = 'home' | 'materials' | 'gallery' | 'services' | 'about' | 'contact';
 
 export interface HeroSlide {
@@ -72,14 +79,14 @@ export interface TestimonialItem {
   projectContext: string;
 }
 
-export const SUPPLIED_LOGO_URL = '/assets/aistudio/imgi_5_677576668031_454df8ad.webp';
+export const SUPPLIED_LOGO_URL = `${import.meta.env.BASE_URL}assets/aistudio/imgi_5_677576668031_454df8ad.webp`;
 
-export const IMG_CALACATTA_KITCHEN = '/src/assets/images/hero_calacatta_kitchen_1797437457844.jpg';
-export const IMG_NERO_BATH = '/src/assets/images/hero_nero_marquina_bath_1797437458754.jpg';
-export const IMG_TAJ_QUARTZITE = '/src/assets/images/hero_taj_mahal_quartzite_1797437457861.jpg';
-export const IMG_SLAB_GALLERY = '/src/assets/images/hero_stone_slab_gallery_1797437460963.jpg';
-export const IMG_GRANITE_DETAIL = '/src/assets/images/stone_granite_detail_1797437457688.jpg';
-export const IMG_PORCELAIN_MONOLITH = '/src/assets/images/stone_porcelain_monolith_1797437461828.jpg';
+export const IMG_CALACATTA_KITCHEN = imgCalacattaKitchen;
+export const IMG_NERO_BATH = imgNeroBath;
+export const IMG_TAJ_QUARTZITE = imgTajQuartzite;
+export const IMG_SLAB_GALLERY = imgSlabGallery;
+export const IMG_GRANITE_DETAIL = imgGraniteDetail;
+export const IMG_PORCELAIN_MONOLITH = imgPorcelainMonolith;
 
 export const HERO_SLIDES: HeroSlide[] = [
   {

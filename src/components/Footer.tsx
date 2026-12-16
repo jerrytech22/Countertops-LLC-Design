@@ -141,14 +141,21 @@ export const Footer: React.FC<FooterProps> = ({
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F8F6F2]/55 font-light">
             <p>© {new Date().getFullYear()} DL Countertops LLC. All rights reserved.</p>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center gap-6">
+              <a
+                href={`${import.meta.env.BASE_URL}dl-countertops-elementor-template.json`}
+                download="dl-countertops-elementor-template.json"
+                className="inline-flex items-center gap-1.5 text-[#E6C77A] hover:text-[#FFFFFF] transition-colors"
+              >
+                <span>Download Elementor .JSON</span>
+              </a>
               <button
                 type="button"
                 onClick={onOpenDesignSystem}
-                className="inline-flex items-center gap-1.5 text-[#E6C77A] hover:text-[#FFFFFF] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[#F8F6F2]/80 hover:text-[#E6C77A] transition-colors"
               >
                 <Layers className="w-3.5 h-3.5" />
-                <span>Design System &amp; Page Blueprint</span>
+                <span>Design System &amp; WP Guide</span>
               </button>
               <a
                 href="#quote-section"

@@ -26,6 +26,20 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
+          // Mirror compiled bundle to site/ (never ignored by Git/IDE sync)
+          const siteDir = path.resolve(__dirname, 'site');
+          if (fs.existsSync(distDir)) {
+            fs.rmSync(siteDir, {recursive: true, force: true});
+            fs.mkdirSync(siteDir, {recursive: true});
+            for (const entry of ['index.html', 'assets', 'dl-countertops-elementor-template.json']) {
+              const from = path.resolve(distDir, entry);
+              const to = path.resolve(siteDir, entry);
+              if (fs.existsSync(from)) {
+                fs.cpSync(from, to, {recursive: true, force: true});
+              }
+            }
+          }
         },
       },
     ],

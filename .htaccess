@@ -1,27 +1,27 @@
 Options -Indexes
-DirectoryIndex dist/index.html
+DirectoryIndex site/index.html dist/index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # Stop rewriting if already targeting dist/
-  RewriteRule ^dist/ - [L]
+  # Stop rewriting if already targeting site/ or dist/
+  RewriteRule ^(site|dist)/ - [L]
 
   # Block direct browser access to source and config files
   RewriteRule ^(\.git|src|node_modules|\.env|package\.json|package-lock\.json|tsconfig\.json|vite\.config\.ts) - [F,L]
 
   # Route root and /index.html to the compiled production bundle
-  RewriteRule ^$ dist/index.html [L]
-  RewriteRule ^index\.html$ dist/index.html [L]
+  RewriteRule ^$ site/index.html [L]
+  RewriteRule ^index\.html$ site/index.html [L]
 
-  # Route bundled assets and downloadable Elementor template from dist/
-  RewriteRule ^(assets/.*|dl-countertops-elementor-template\.json)$ dist/$1 [L]
+  # Route bundled assets and downloadable Elementor template from site/
+  RewriteRule ^(assets/.*|dl-countertops-elementor-template\.json)$ site/$1 [L]
 
   # Fallback any other non-existing route to the React SPA entry
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ dist/index.html [L]
+  RewriteRule ^ site/index.html [L]
 </IfModule>
 
 <IfModule mod_deflate.c>

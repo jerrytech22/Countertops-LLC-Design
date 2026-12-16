@@ -2,4 +2,5 @@
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/countertops/
-    - if [ "$(pwd)" != "${DEPLOYPATH%/}" ]; then /bin/mkdir -p "$DEPLOYPATH" && /bin/cp -R site/. "$DEPLOYPATH"; fi
+    - /bin/mkdir -p "$DEPLOYPATH"
+    - if [ "$(pwd)" != "${DEPLOYPATH%/}" ]; then /bin/cp -R dist/. "$DEPLOYPATH"; fi

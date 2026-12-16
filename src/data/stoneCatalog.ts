@@ -80,12 +80,9 @@ export interface TestimonialItem {
 }
 
 export const getPublicAssetUrl = (assetPath: string): string => {
-  const winBase =
-    typeof window !== 'undefined'
-      ? (window as unknown as { __DL_ASSET_BASE__?: string }).__DL_ASSET_BASE__
-      : undefined;
-  const base = winBase || import.meta.env.BASE_URL;
-  return `${base}${assetPath.replace(/^\/+/, '')}`;
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${assetPath.replace(/^\/+/, '')}`;
 };
 
 export const SUPPLIED_LOGO_URL = getPublicAssetUrl(

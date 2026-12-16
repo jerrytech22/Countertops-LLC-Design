@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  --dl-black: #0b0b0b;
+  --dl-charcoal: #121212;
+  --dl-obsidian: #181818;
+  --dl-gold: #c9a24b;
+  --dl-gold-light: #e6c77a;
+  --dl-gold-mid: #b8892f;
+  --dl-gold-dark: #8a6a1f;
+  --dl-ivory: #f8f6f2;
+  --dl-white: #ffffff;
+  --dl-stone-grey: #e9e6e1;
+  --dl-muted: #5c5954;
+  --dl-muted-light: #a8a39a;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Allura', cursive;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--dl-ivory);
+    color: var(--dl-charcoal);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-serif-luxury {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .font-script-accent {
+    font-family: var(--font-script);
+  }
+}
+
+/* Metallic gold gradient surfaces & hairline accents */
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #e6c77a 0%, #b8892f 52%, #8a6a1f 100%);
+}
+
+.bg-gold-gradient-hover:hover {
+  background: linear-gradient(135deg, #edd38f 0%, #c9a24b 50%, #9b7824 100%);
+  box-shadow: 0 10px 30px -8px rgba(201, 162, 75, 0.45);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #e6c77a 0%, #c9a24b 55%, #a17925 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 162, 75, 0.55) 25%,
+    rgba(230, 199, 122, 0.9) 50%,
+    rgba(201, 162, 75, 0.55) 75%,
+    transparent 100%
+  );
+}
+
+/* Subtle procedural black marble veining texture for dark bands */
+.bg-black-marble {
+  background-color: #0b0b0b;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 25%, rgba(201, 162, 75, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 70% at 82% 72%, rgba(230, 199, 122, 0.06) 0%, transparent 60%),
+    linear-gradient(122deg, transparent 38%, rgba(201, 162, 75, 0.07) 40%, transparent 41.5%),
+    linear-gradient(148deg, transparent 61%, rgba(255, 255, 255, 0.03) 62%, transparent 63%),
+    linear-gradient(28deg, transparent 22%, rgba(201, 162, 75, 0.05) 23%, transparent 24%);
+}
+
+/* Subtle warm ivory marble texture */
+.bg-ivory-marble {
+  background-color: #f8f6f2;
+  background-image:
+    radial-gradient(ellipse 90% 60% at 85% 15%, rgba(201, 162, 75, 0.05) 0%, transparent 70%),
+    linear-gradient(132deg, transparent 42%, rgba(184, 137, 47, 0.04) 43%, transparent 44.5%),
+    linear-gradient(38deg, transparent 68%, rgba(138, 106, 31, 0.035) 69%, transparent 70%);
+}
+
+/* Ken Burns slow cinema zoom */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.075) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 9s ease-out forwards;
+}
+
+/* Preloader gold line draw */
+@keyframes goldLineDraw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-gold-line {
+  transform-origin: center;
+  animation: goldLineDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Curved panoramic gallery mask on desktop */
+@media (min-width: 768px) {
+  .curved-gallery-stage {
+    position: relative;
+  }
+  .curved-gallery-arc-top {
+    clip-path: ellipse(74% 90% at 50% 100%);
+  }
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-gold-line {
+    animation: none !important;
+    transform: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}

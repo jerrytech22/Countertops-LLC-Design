@@ -1,23 +1,26 @@
 Options -Indexes
+DirectoryIndex dist/index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteBase /
 
-  # Protect repository source and configuration files from direct access
-  RewriteRule ^(\.git|src|node_modules|\.env|package\.json|package-lock\.json|tsconfig\.json|vite\.config\.ts) - [F,L]
-
-  # Allow already-rewritten dist/ requests
+  # Stop rewriting if already targeting dist/
   RewriteRule ^dist/ - [L]
 
-  # Serve built React app at subdomain root
+  # Block direct browser access to source and config files
+  RewriteRule ^(\.git|src|node_modules|\.env|package\.json|package-lock\.json|tsconfig\.json|vite\.config\.ts) - [F,L]
+
+  # Route root and /index.html to the compiled production bundle
   RewriteRule ^$ dist/index.html [L]
+  RewriteRule ^index\.html$ dist/index.html [L]
 
-  # Serve built static assets (JS, CSS, images, JSON) from dist/
-  RewriteCond %{DOCUMENT_ROOT}/dist/$1 -f [OR]
-  RewriteCond %{DOCUMENT_ROOT}/dist/$1 -d
-  RewriteRule ^(.*)$ dist/$1 [L]
+  # Route bundled assets and downloadable Elementor template from dist/
+  RewriteRule ^(assets/.*|dl-countertops-elementor-template\.json)$ dist/$1 [L]
 
-  # SPA fallback
+  # Fallback any other non-existing route to the React SPA entry
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ dist/index.html [L]
 </IfModule>
 

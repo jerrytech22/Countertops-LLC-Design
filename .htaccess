@@ -1,0 +1,35 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Protect repository source and configuration files from direct access
+  RewriteRule ^(\.git|src|node_modules|\.env|package\.json|package-lock\.json|tsconfig\.json|vite\.config\.ts) - [F,L]
+
+  # Allow already-rewritten dist/ requests
+  RewriteRule ^dist/ - [L]
+
+  # Serve built React app at subdomain root
+  RewriteRule ^$ dist/index.html [L]
+
+  # Serve built static assets (JS, CSS, images, JSON) from dist/
+  RewriteCond %{DOCUMENT_ROOT}/dist/$1 -f [OR]
+  RewriteCond %{DOCUMENT_ROOT}/dist/$1 -d
+  RewriteRule ^(.*)$ dist/$1 [L]
+
+  # SPA fallback
+  RewriteRule ^ dist/index.html [L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

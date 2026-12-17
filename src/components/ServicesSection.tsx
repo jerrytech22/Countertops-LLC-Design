@@ -1,180 +1,164 @@
 import React from 'react';
-import { SERVICES_LIST } from '../data/stoneCatalog';
+import { ArrowRight, Hammer, Layers, Sparkles } from 'lucide-react';
+import {
+  CORE_SERVICES,
+  FABRICATION_SPACES,
+  ProjectCategory,
+} from '../data/projectsCatalog';
+import { StoneImage } from './StoneImage';
 
 interface ServicesSectionProps {
-  onBookConsultation: () => void;
+  onViewCategoryProjects: (category: ProjectCategory) => void;
+  onRequestEstimateForSpace: (spaceTitle: string) => void;
 }
 
-const ServiceIcon: React.FC<{ index: number }> = ({ index }) => {
-  if (index === 0) {
-    // Architectural compass / drafting square
-    return (
-      <svg
-        viewBox="0 0 40 40"
-        fill="none"
-        className="w-10 h-10 text-[#C9A24B]"
-        aria-hidden="true"
-      >
-        <path
-          d="M8 32V8H32"
-          stroke="currentColor"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-        />
-        <path
-          d="M14 26L28 12"
-          stroke="currentColor"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-        />
-        <circle cx="28" cy="12" r="2.5" stroke="currentColor" strokeWidth="1.25" />
-        <path
-          d="M14 14V26H26"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeDasharray="2 3"
-        />
-      </svg>
-    );
-  }
-  if (index === 1) {
-    // Precision laser / mitered stone angle
-    return (
-      <svg
-        viewBox="0 0 40 40"
-        fill="none"
-        className="w-10 h-10 text-[#C9A24B]"
-        aria-hidden="true"
-      >
-        <path
-          d="M6 26L20 10L34 26L20 32L6 26Z"
-          stroke="currentColor"
-          strokeWidth="1.25"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M20 10V32"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeDasharray="2 2"
-        />
-        <path
-          d="M12 19L28 19"
-          stroke="currentColor"
-          strokeWidth="1"
-          opacity="0.7"
-        />
-      </svg>
-    );
-  }
-  // White-glove monolithic placement
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      className="w-10 h-10 text-[#C9A24B]"
-      aria-hidden="true"
-    >
-      <rect
-        x="7"
-        y="12"
-        width="26"
-        height="7"
-        rx="1"
-        stroke="currentColor"
-        strokeWidth="1.25"
-      />
-      <path
-        d="M10 19V30M30 19V30"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        strokeLinecap="round"
-      />
-      <path
-        d="M14 24H26"
-        stroke="currentColor"
-        strokeWidth="1"
-        opacity="0.7"
-      />
-    </svg>
-  );
-};
+const SERVICE_ICONS = [Layers, Hammer, Sparkles];
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
-  onBookConsultation,
+  onViewCategoryProjects,
+  onRequestEstimateForSpace,
 }) => {
   return (
-    <section
-      id="services-section"
-      className="bg-ivory-marble py-16 md:py-28 lg:py-32 px-5 sm:px-8 border-b border-[#E9E6E1]"
-    >
-      <div className="max-w-[1280px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20">
-          <div>
-            <p className="text-[11px] tracking-[0.22em] uppercase text-[#8A6A1F] font-medium mb-2">
-              End-to-End Atelier Craft
+    <>
+      {/* What We Offer — 3 Core Services */}
+      <section
+        id="services-section"
+        className="bg-[#FFFFFF] py-14 sm:py-20 px-5 sm:px-8 border-b border-[#A7A6A7]/40"
+      >
+        <div className="max-w-[1280px] mx-auto">
+          <div className="max-w-2xl mb-10">
+            <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-[#105C97] mb-2">
+              What We Offer
             </p>
-            <h2 className="font-serif-luxury text-3xl sm:text-5xl font-semibold uppercase tracking-[0.08em] text-[#121212]">
-              Single-Source Precision
+            <h2 className="font-serif-luxury text-3xl sm:text-4xl font-semibold text-[#0E2C50] mb-3">
+              Complete Countertop Solutions Available
             </h2>
+            <p className="text-base text-[#111B29]/80 leading-relaxed">
+              Explore how DL Countertops LLC helps enhance your spaces with
+              practical solutions, professional craftsmanship, and a commitment
+              to customer satisfaction.
+            </p>
           </div>
-          <p className="font-script-accent text-3xl sm:text-4xl text-[#8A6A1F]">
-            Design · Fabricate · Install
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
-          {SERVICES_LIST.map((service, idx) => (
-            <div
-              key={service.number}
-              className="bg-[#FFFFFF] rounded-2xl border border-[#E9E6E1] p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 hover:border-[#C9A24B]/60 hover:shadow-[0_20px_50px_-20px_rgba(11,11,11,0.12)]"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {CORE_SERVICES.map((service, idx) => {
+              const Icon = SERVICE_ICONS[idx];
+              return (
+                <div
+                  key={service.id}
+                  className="bg-[#F5F5F3] border border-[#A7A6A7]/45 rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#105C97] transition-colors duration-200"
+                >
+                  <div>
+                    <div className="w-11 h-11 rounded-md bg-[#0E2C50] text-[#D3C7B6] flex items-center justify-center mb-5">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-serif-luxury text-2xl font-semibold text-[#0E2C50] mb-2.5">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-[#111B29]/85 leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onRequestEstimateForSpace(service.title)}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.1em] uppercase text-[#105C97] hover:text-[#0E2C50] transition-colors self-start"
+                  >
+                    <span>Inquire About {service.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Fabrication & Installation — 9 Application Spaces with Project Photos */}
+      <section className="bg-[#F5F5F3] py-14 sm:py-20 px-5 sm:px-8 border-b border-[#A7A6A7]/40">
+        <div className="max-w-[1280px] mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-[#105C97] mb-2">
+                Fabrication &amp; Installation
+              </p>
+              <h2 className="font-serif-luxury text-3xl sm:text-4xl font-semibold text-[#0E2C50] mb-3">
+                Quality Craftsmanship, Lasting Results
+              </h2>
+              <p className="text-base text-[#111B29]/80 leading-relaxed">
+                We provide countertop fabrication and installation with careful
+                attention to your project requirements, helping you move from
+                initial planning to a finished result with confidence.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                onRequestEstimateForSpace('Fabrication & Installation')
+              }
+              className="inline-flex items-center gap-2 bg-[#0E2C50] hover:bg-[#105C97] text-[#FFFFFF] px-5 py-3 text-xs font-medium tracking-[0.12em] uppercase rounded-md transition-colors self-start lg:self-auto shrink-0"
             >
-              <div>
-                <div className="flex items-center justify-between mb-8">
-                  <ServiceIcon index={idx} />
-                  <span className="font-serif-luxury text-4xl font-semibold text-[#C9A24B]/80 tabular-nums">
-                    {service.number}
+              <span>Request a Quote</span>
+              <ArrowRight className="w-4 h-4 text-[#D3C7B6]" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {FABRICATION_SPACES.map((space, index) => (
+              <article
+                key={space.id}
+                className="group bg-[#FFFFFF] border border-[#A7A6A7]/45 rounded-lg overflow-hidden flex flex-col hover:border-[#105C97] transition-colors duration-200 shadow-sm"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0E2C50]/10 border-b border-[#A7A6A7]/30">
+                  <StoneImage
+                    src={space.image}
+                    alt={space.alt}
+                    objectPosition={space.objectPosition}
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                  <span className="absolute top-3 left-3 bg-[#0E2C50]/85 backdrop-blur-sm text-[#D3C7B6] text-[10px] font-medium tracking-[0.14em] uppercase px-2.5 py-1 rounded-sm tabular-nums">
+                    0{index + 1}
                   </span>
                 </div>
 
-                <p className="text-[11px] tracking-[0.2em] uppercase text-[#8A6A1F] font-medium mb-2">
-                  {service.subtitle}
-                </p>
-                <h3 className="font-serif-luxury text-2xl sm:text-3xl font-semibold text-[#121212] mb-4">
-                  {service.title}
-                </h3>
-                <p className="text-sm sm:text-[15px] text-[#5C5954] font-light leading-relaxed mb-7">
-                  {service.description}
-                </p>
-              </div>
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    <h3 className="font-serif-luxury text-xl sm:text-2xl font-semibold text-[#0E2C50] mb-2">
+                      {space.title}
+                    </h3>
+                    <p className="text-sm text-[#111B29]/80 leading-relaxed">
+                      {space.description}
+                    </p>
+                  </div>
 
-              <div className="pt-6 border-t border-[#E9E6E1]">
-                <ul className="space-y-2.5 text-[13px] text-[#121212]/85 font-light">
-                  {service.deliverables.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <span
-                        className="mt-2 w-3 h-[1px] bg-[#C9A24B] shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
+                  {space.portfolioCategory ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onViewCategoryProjects(space.portfolioCategory!)
+                      }
+                      className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.08em] uppercase text-[#105C97] hover:text-[#0E2C50] transition-colors self-start"
+                    >
+                      <span>View {space.portfolioCategory}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onRequestEstimateForSpace(space.title)}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.08em] uppercase text-[#105C97] hover:text-[#0E2C50] transition-colors self-start"
+                    >
+                      <span>Ask About This Project</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-
-        <div className="mt-12 text-center">
-          <button
-            type="button"
-            onClick={onBookConsultation}
-            className="rounded-full border border-[#C9A24B] px-8 py-3.5 text-xs tracking-[0.16em] uppercase font-medium text-[#121212] hover:bg-gold-gradient hover:border-transparent transition-all duration-200 hover:-translate-y-0.5"
-          >
-            Schedule Trade or Private Consultation
-          </button>
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 };

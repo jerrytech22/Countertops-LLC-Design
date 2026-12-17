@@ -1,166 +1,89 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { PageView } from '../data/stoneCatalog';
+import { Menu, Phone, X } from 'lucide-react';
+import { COMPANY_INFO, LOGO_URL } from '../data/projectsCatalog';
 
 interface NavbarProps {
-  activePage: PageView;
-  onNavigate: (page: PageView, sectionId?: string) => void;
-  onOpenQuote: () => void;
+  onNavigateSection: (sectionId: string) => void;
 }
 
-const NAV_ITEMS: { label: string; page: PageView; sectionId?: string }[] = [
-  { label: 'Materials', page: 'materials', sectionId: 'materials-section' },
-  { label: 'Gallery', page: 'gallery', sectionId: 'projects-section' },
-  { label: 'Services', page: 'services', sectionId: 'services-section' },
-  { label: 'About', page: 'about', sectionId: 'about-section' },
-  { label: 'Contact', page: 'contact', sectionId: 'quote-section' },
+const NAV_LINKS = [
+  { label: 'Services', sectionId: 'services-section' },
+  { label: 'Projects', sectionId: 'projects-section' },
+  { label: 'About', sectionId: 'about-section' },
+  { label: 'FAQs', sectionId: 'faq-section' },
+  { label: 'Contact', sectionId: 'contact-section' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({
-  activePage,
-  onNavigate,
-  onOpenQuote,
-}) => {
-  const [scrolled, setScrolled] = useState(false);
+export const Navbar: React.FC<NavbarProps> = ({ onNavigateSection }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
   }, [mobileOpen]);
 
-  const handleLinkClick = (page: PageView, sectionId?: string) => {
+  const handleNav = (sectionId: string) => {
     setMobileOpen(false);
-    onNavigate(page, sectionId);
+    onNavigateSection(sectionId);
   };
-
-  const isSolid = scrolled || activePage !== 'home';
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isSolid
-            ? 'bg-[#0B0B0B]/92 backdrop-blur-md border-b border-[#C9A24B]/20 py-3.5'
-            : 'bg-gradient-to-b from-[#0B0B0B]/75 via-[#0B0B0B]/35 to-transparent py-5'
-        }`}
-      >
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
+      <header className="sticky top-0 z-40 bg-[#0E2C50] text-[#FFFFFF] border-b border-[#A7A6A7]/30 shadow-sm">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-[74px] flex items-center justify-between gap-6">
+          {/* Zone 1: Brand Logo & Name */}
           <button
             type="button"
-            onClick={() => handleLinkClick('home', 'hero-section')}
-            className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A24B] rounded-sm"
-            aria-label="DL Countertops LLC Home"
+            onClick={() => handleNav('hero-section')}
+            className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D3C7B6] rounded-sm"
+            aria-label="DL Countertops LLC Top"
           >
-            <svg
-              viewBox="0 0 36 36"
-              className="w-8 h-8 shrink-0"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="dlGoldGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#E6C77A" />
-                  <stop offset="50%" stopColor="#C9A24B" />
-                  <stop offset="100%" stopColor="#8A6A1F" />
-                </linearGradient>
-              </defs>
-              <rect
-                x="1"
-                y="1"
-                width="34"
-                height="34"
-                rx="4"
-                fill="#121212"
-                stroke="url(#dlGoldGrad)"
-                strokeWidth="1.2"
+            <div className="bg-[#FFFFFF] rounded px-1.5 py-1 shrink-0">
+              <img
+                src={LOGO_URL}
+                alt="DL Countertops LLC"
+                className="h-9 w-auto object-contain"
               />
-              <text
-                x="18"
-                y="23"
-                textAnchor="middle"
-                fill="url(#dlGoldGrad)"
-                style={{
-                  fontFamily: "'Cormorant Garamond', Georgia, serif",
-                  fontSize: '15px',
-                  fontWeight: 700,
-                  letterSpacing: '0.04em',
-                }}
-              >
-                DL
-              </text>
-              <path
-                d="M5 27 Q 18 18 31 11"
-                fill="none"
-                stroke="url(#dlGoldGrad)"
-                strokeWidth="1"
-                opacity="0.8"
-              />
-            </svg>
-            <span className="font-serif-luxury text-lg sm:text-xl font-semibold tracking-[0.08em] uppercase text-[#FFFFFF] group-hover:text-[#E6C77A] transition-colors">
-              DL Countertops
+            </div>
+            <span className="font-serif-luxury text-xl sm:text-[22px] font-semibold tracking-[0.04em] text-[#FFFFFF]">
+              DL Countertops LLC
             </span>
           </button>
 
-          {/* Zone 2: 5 Concise Single-Line Navigation Links */}
+          {/* Zone 2: Single-Line Navigation Links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-8"
+            className="hidden lg:flex items-center gap-7"
           >
-            {NAV_ITEMS.map((item) => {
-              const isActive = activePage === item.page;
-              return (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => handleLinkClick(item.page, item.sectionId)}
-                  className={`relative text-[13px] tracking-[0.14em] uppercase font-normal whitespace-nowrap shrink-0 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A24B] ${
-                    isActive
-                      ? 'text-[#E6C77A]'
-                      : 'text-[#F8F6F2]/85 hover:text-[#FFFFFF]'
-                  }`}
-                >
-                  {item.label}
-                  <span
-                    className={`absolute left-0 right-0 bottom-0 h-[1px] bg-[#C9A24B] transition-transform duration-200 origin-left ${
-                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                    }`}
-                  />
-                </button>
-              );
-            })}
+            {NAV_LINKS.map((item) => (
+              <button
+                key={item.sectionId}
+                type="button"
+                onClick={() => handleNav(item.sectionId)}
+                className="text-sm font-medium tracking-[0.06em] uppercase text-[#F5F5F3] hover:text-[#D3C7B6] transition-colors duration-200 whitespace-nowrap shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D3C7B6] rounded-sm"
+              >
+                {item.label}
+              </button>
+            ))}
           </nav>
 
-          {/* Zone 3: Single Primary Action + Mobile Trigger */}
+          {/* Zone 3: Primary CTA + Mobile Toggle */}
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenQuote}
-              className="hidden sm:inline-flex items-center justify-center rounded-full border border-[#C9A24B] px-5 py-2.5 text-[12px] tracking-[0.14em] uppercase font-medium text-[#E6C77A] hover:bg-gold-gradient hover:text-[#0B0B0B] hover:border-transparent transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C77A]"
+            <a
+              href={COMPANY_INFO.phoneHref}
+              className="hidden sm:inline-flex items-center gap-2 bg-[#105C97] hover:bg-[#FFFFFF] hover:text-[#0E2C50] text-[#FFFFFF] px-5 py-2.5 text-xs font-medium tracking-[0.12em] uppercase rounded-md border border-[#D3C7B6]/40 transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D3C7B6]"
             >
-              Get a Free Quote
-            </button>
+              <Phone className="w-3.5 h-3.5" />
+              <span className="tabular-nums">{COMPANY_INFO.phoneDisplay}</span>
+            </a>
 
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#C9A24B]/40 text-[#F8F6F2] hover:border-[#C9A24B] transition-colors"
+              aria-label="Open navigation menu"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-[#A7A6A7]/50 text-[#FFFFFF] hover:border-[#D3C7B6] transition-colors"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -168,61 +91,64 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </header>
 
-      {/* Full-Screen Black Mobile Overlay Menu */}
+      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 z-50 bg-[#0B0B0B] flex flex-col justify-between p-6 sm:p-10"
+          className="fixed inset-0 z-50 bg-[#F5F5F3] text-[#111B29] flex flex-col justify-between p-6"
         >
-          <div className="flex items-center justify-between">
-            <span className="font-serif-luxury text-xl tracking-[0.1em] uppercase text-[#E6C77A]">
-              DL Countertops LLC
-            </span>
+          <div className="flex items-center justify-between border-b border-[#A7A6A7]/40 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="bg-[#FFFFFF] rounded border border-[#A7A6A7]/40 p-1">
+                <img
+                  src={LOGO_URL}
+                  alt="DL Countertops LLC"
+                  className="h-9 w-auto object-contain"
+                />
+              </div>
+              <span className="font-serif-luxury text-xl font-semibold text-[#0E2C50]">
+                DL Countertops LLC
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              aria-label="Close menu"
-              className="w-11 h-11 rounded-full border border-[#C9A24B]/40 flex items-center justify-center text-[#F8F6F2] hover:border-[#C9A24B]"
+              aria-label="Close navigation menu"
+              className="w-10 h-10 rounded-md border border-[#A7A6A7]/60 flex items-center justify-center text-[#0E2C50]"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           <nav className="flex flex-col gap-5 my-auto">
-            <button
-              type="button"
-              onClick={() => handleLinkClick('home', 'hero-section')}
-              className="text-left font-serif-luxury text-3xl text-[#F8F6F2] hover:text-[#C9A24B] transition-colors py-1"
-            >
-              Home Gallery
-            </button>
-            {NAV_ITEMS.map((item) => (
+            {NAV_LINKS.map((item) => (
               <button
-                key={item.label}
+                key={item.sectionId}
                 type="button"
-                onClick={() => handleLinkClick(item.page, item.sectionId)}
-                className="text-left font-serif-luxury text-3xl text-[#F8F6F2] hover:text-[#C9A24B] transition-colors py-1"
+                onClick={() => handleNav(item.sectionId)}
+                className="text-left font-serif-luxury text-3xl font-semibold text-[#0E2C50] hover:text-[#105C97] transition-colors py-1"
               >
                 {item.label}
               </button>
             ))}
           </nav>
 
-          <div className="pt-6 border-t border-[#C9A24B]/20 flex flex-col gap-4">
-            <p className="font-script-accent text-2xl text-[#C9A24B]">
-              Design · Fabricate · Install
-            </p>
+          <div className="pt-5 border-t border-[#A7A6A7]/40 flex flex-col gap-3">
+            <a
+              href={COMPANY_INFO.phoneHref}
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#0E2C50] hover:bg-[#105C97] text-[#FFFFFF] py-3.5 px-6 text-xs tracking-[0.12em] uppercase font-medium rounded-md transition-colors"
+            >
+              <Phone className="w-4 h-4 text-[#D3C7B6]" />
+              <span>Call {COMPANY_INFO.phoneDisplay}</span>
+            </a>
             <button
               type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenQuote();
-              }}
-              className="w-full rounded-full bg-gold-gradient text-[#0B0B0B] py-3.5 px-6 text-xs tracking-[0.16em] uppercase font-medium"
+              onClick={() => handleNav('contact-section')}
+              className="w-full border border-[#0E2C50] text-[#0E2C50] hover:bg-[#0E2C50] hover:text-[#FFFFFF] py-3 px-6 text-xs tracking-[0.12em] uppercase font-medium rounded-md transition-colors"
             >
-              Get a Free Quote
+              Get a Free Estimate
             </button>
           </div>
         </div>

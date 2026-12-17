@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Clock, ExternalLink, MapPin, Phone } from 'lucide-react';
+import { Check, Compass, ExternalLink, MapPin, Phone } from 'lucide-react';
 import {
   COMPANY_INFO,
   CORE_SERVICES,
@@ -56,8 +56,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </h2>
           <p className="text-sm text-[#F5F5F3]/85 leading-relaxed mb-7">
             Have a countertop project in mind? Connect with DL Countertops LLC
-            to discuss your needs and get started with experienced
-            professionals.
+            to discuss your needs and get started with our fabrication team.
           </p>
 
           <div className="space-y-5 text-sm">
@@ -89,10 +88,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
 
             <div className="flex items-start gap-3.5">
-              <Clock className="w-4 h-4 text-[#D3C7B6] shrink-0 mt-1" />
+              <Compass className="w-4 h-4 text-[#D3C7B6] shrink-0 mt-1" />
               <div>
                 <p className="text-[11px] uppercase tracking-[0.14em] text-[#D3C7B6] mb-1">
-                  Availability
+                  Service Coverage
                 </p>
                 <ul className="space-y-1 text-[#F5F5F3]/85">
                   {COMPANY_INFO.hours.map((line) => (
@@ -137,8 +136,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </h3>
               <p className="text-sm text-[#111B29]/80 leading-relaxed mb-6">
                 Thank you, {name}. Your {serviceType.toLowerCase()} inquiry for{' '}
-                {projectSpace} has been noted. For immediate 24/7 assistance,
-                call us at{' '}
+                {projectSpace} has been noted. For immediate assistance, call us
+                at{' '}
                 <a
                   href={COMPANY_INFO.phoneHref}
                   className="font-medium text-[#105C97] hover:text-[#0E2C50] underline"
@@ -174,7 +173,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   >
                     {COMPANY_INFO.phoneDisplay}
                   </a>{' '}
-                  anytime (24/7 availability).
+                  to discuss your project.
                 </p>
               </div>
 

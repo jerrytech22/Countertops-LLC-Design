@@ -1,3 +1,10 @@
+import serviceDemolitionImg from '../assets/images/service_demolition_1797536847399.jpg';
+import serviceRemnantSalesImg from '../assets/images/service_remnant_sales_1797536848186.jpg';
+import spaceLaundryRoomImg from '../assets/images/space_laundry_room_1797536848034.jpg';
+import spaceWindowSillImg from '../assets/images/space_window_sill_1797536849017.jpg';
+import spaceOutdoorBbqImg from '../assets/images/space_outdoor_bbq_1797536849089.jpg';
+import spaceOutdoorFirepitImg from '../assets/images/space_outdoor_firepit_1797536850878.jpg';
+
 export type ProjectCategory =
   | 'Kitchens'
   | 'Bathrooms'
@@ -30,6 +37,9 @@ export interface CoreServiceItem {
   id: string;
   title: string;
   description: string;
+  image: string;
+  alt: string;
+  objectPosition?: string;
 }
 
 export interface FabricationSpaceItem {
@@ -59,39 +69,38 @@ export const COMPANY_INFO = {
   eyebrow: 'Countertop Fabrication Experts',
   heroHeadline: 'Quality Countertops in Concord, CA',
   heroSubtext:
-    'DL Countertops LLC brings 18 years of industry experience and 24/7 availability to every fabrication and installation project.',
+    'DL Countertops LLC delivers precision countertop fabrication, installation, demolition, and remnant sales across Concord, CA and surrounding Bay Area communities.',
   phoneDisplay: '(925) 207-5796',
   phoneHref: 'tel:+19252075796',
   location: 'Concord, CA',
   serviceArea: 'Contra Costa · Marin · Alameda',
-  availabilityLabel: 'Open 24/7 for Inquiries',
   hours: [
-    '24/7 Availability for Project Inquiries',
     'Serving Concord, CA & Three Bay Area Counties',
     'Contra Costa · Marin · Alameda',
+    'Free Project Estimates Upon Request',
   ],
   socialLinks: [
     { label: 'Facebook', href: 'https://www.facebook.com/' },
     { label: 'Instagram', href: 'https://www.instagram.com/' },
   ],
   footerSummary:
-    'DL Countertops LLC brings 18 years of industry experience to countertop fabrication, installation, demolition, and remnant sales across the Bay Area.',
+    'DL Countertops LLC provides custom countertop fabrication, installation, demolition, and remnant sales across Concord, CA and the Bay Area.',
   newsletterCopy:
     'Stay connected with DL Countertops LLC for company updates, service information, and helpful insights for your countertop projects.',
 };
 
 export const QUOTE_HIGHLIGHTS = [
   {
-    title: '18 Years Experience',
-    description: 'Extensive industry knowledge behind every project.',
+    title: 'Precision Craftsmanship',
+    description: 'Careful templating, fabrication, and clean installation on every surface.',
   },
   {
     title: 'Quick Response',
-    description: 'Timely assistance for your countertop needs.',
+    description: 'Timely assistance for your countertop project inquiries.',
   },
   {
-    title: '24/7 Availability',
-    description: 'Reach us anytime for project inquiries.',
+    title: 'Three Bay Area Counties',
+    description: 'Proudly serving Contra Costa, Marin, and Alameda.',
   },
 ];
 
@@ -101,32 +110,38 @@ export const CORE_SERVICES: CoreServiceItem[] = [
     title: 'Fabrication & Installation',
     description:
       "Precision-crafted countertops professionally installed to enhance your space's functionality and appeal.",
+    image: getPublicAssetUrl('assets/aistudio/677576770031_518dd1a9.jpg'),
+    alt: 'Custom fabricated and installed warm veined waterfall peninsula over green shaker kitchen cabinetry',
   },
   {
     id: 'demolition',
     title: 'Demolition',
     description:
       'Careful removal of existing countertops to prepare your space for improvements.',
+    image: serviceDemolitionImg,
+    alt: 'Craftsman carefully removing an existing laminate countertop cleanly above wooden base cabinets',
   },
   {
     id: 'remnant-sales',
     title: 'Remnant Sales',
     description:
       'Explore available countertop remnants for smaller projects and practical material options.',
+    image: serviceRemnantSalesImg,
+    alt: 'Assorted granite, marble, and quartz stone countertop remnant slabs neatly organized on racks',
   },
 ];
 
 export const ABOUT_BULLETS = [
-  '18 Years of Industry Experience',
-  '6 Years Under DL Countertops LLC',
-  '24/7 Business Availability',
+  'Custom Stone Countertop Fabrication',
+  'Clean Demolition & Professional Installation',
+  'Practical Remnant Material Options',
   'Serving Three Bay Area Counties',
 ];
 
 export const WHY_CHOOSE_STATS = [
-  { value: '18+', label: 'Years of Experience' },
-  { value: '6', label: 'Years in Business' },
   { value: '3', label: 'Core Services' },
+  { value: '6', label: 'Stone Materials' },
+  { value: '9', label: 'Project Spaces' },
   { value: '3', label: 'Counties Served' },
 ];
 
@@ -145,8 +160,9 @@ export const FABRICATION_SPACES: FabricationSpaceItem[] = [
     title: 'Showers',
     description:
       'Create refined shower spaces with carefully fabricated and professionally installed surfaces.',
-    image: getPublicAssetUrl('assets/aistudio/677576824031_b9da5754.jpg'),
-    alt: 'Full-height white and grey veined stone slab walk-in shower enclosure',
+    image: getPublicAssetUrl('assets/aistudio/677577012031_8472f2d5.jpg'),
+    alt: 'White veined full-height stone shower walls with built-in bench and triple recessed niches',
+    objectPosition: 'center 35%',
     portfolioCategory: 'Bathrooms',
   },
   {
@@ -154,9 +170,9 @@ export const FABRICATION_SPACES: FabricationSpaceItem[] = [
     title: 'Bathroom Vanities',
     description:
       'Upgrade bathroom vanities with quality countertop fabrication and precise installation.',
-    image: getPublicAssetUrl('assets/aistudio/677577148031_1807b935.jpg'),
-    alt: 'White cabinetry fitted with cream and gold veined mitered countertop and stone backsplash',
-    objectPosition: 'center 55%',
+    image: getPublicAssetUrl('assets/aistudio/677576824031_b9da5754.jpg'),
+    alt: 'Espresso wood bathroom vanity with fitted veined stone countertop and undermount sink',
+    objectPosition: 'right bottom',
     portfolioCategory: 'Vanities',
   },
   {
@@ -164,17 +180,16 @@ export const FABRICATION_SPACES: FabricationSpaceItem[] = [
     title: 'Fireplaces',
     description:
       'Add elegant finishing touches to fireplaces with professionally fabricated countertop surfaces.',
-    image: getPublicAssetUrl('assets/aistudio/677576829031_9d8324c7.jpg'),
-    alt: 'Custom stone hearth and natural vein living room bar and fireplace surface',
-    objectPosition: 'left top',
+    image: getPublicAssetUrl('assets/aistudio/677576962031_5e302f93.png'),
+    alt: 'White and dark charcoal veined stone fireplace surround with mitered firebox frame',
   },
   {
     id: 'space-laundry',
     title: 'Laundry Rooms',
     description:
       'Improve laundry room functionality with practical, professionally installed countertop surfaces.',
-    image: getPublicAssetUrl('assets/aistudio/677576825031_93c81ebd.jpg'),
-    alt: 'Neutral shaker cabinets fitted with clean white veined stone utility countertop',
+    image: spaceLaundryRoomImg,
+    alt: 'Modern laundry room with front-loading washer and dryer set beneath a white veined quartz folding countertop',
   },
   {
     id: 'space-bars',
@@ -190,26 +205,24 @@ export const FABRICATION_SPACES: FabricationSpaceItem[] = [
     title: 'Window Sills',
     description:
       'Complete your windows with professionally fabricated and carefully installed countertop materials.',
-    image: getPublicAssetUrl('assets/aistudio/677576823031_d7e763f6.jpg'),
-    alt: 'Natural veined stone perimeter counter and window return wrapping below wood trim windows',
-    objectPosition: 'left center',
+    image: spaceWindowSillImg,
+    alt: 'Custom fabricated polished white veined marble window sill under sunlit garden window',
   },
   {
     id: 'space-bbq',
     title: 'Outdoor BBQ Areas',
     description:
       'Create functional outdoor BBQ spaces with professionally fabricated countertop surfaces.',
-    image: getPublicAssetUrl('assets/aistudio/677576822031_d622db31.jpg'),
-    alt: 'Spacious L-shaped entertaining prep island and natural veined stone countertop',
+    image: spaceOutdoorBbqImg,
+    alt: 'Built-in stainless outdoor barbecue grill set inside an L-shaped speckled grey granite patio counter under a wood pergola',
   },
   {
     id: 'space-firepits',
     title: 'Outdoor Fire Pits',
     description:
       'Enhance outdoor fire pit areas with professionally installed countertop surfaces.',
-    image: getPublicAssetUrl('assets/aistudio/677577274031_ca0cc83c.jpg'),
-    alt: 'Warm golden veined natural stone fabrication detail suited for outdoor architectural surrounds',
-    objectPosition: 'center 60%',
+    image: spaceOutdoorFirepitImg,
+    alt: 'Backyard patio square stone outdoor fire pit capped with wide honed natural stone coping surround',
   },
 ];
 
@@ -509,9 +522,9 @@ export const FAQ_ITEMS: FaqEntry[] = [
       'We are based in Concord, CA and serve three Bay Area counties: Contra Costa, Marin, and Alameda.',
   },
   {
-    id: 'faq-availability',
-    question: 'How quickly can I reach you for a quote or estimate?',
+    id: 'faq-estimate',
+    question: 'How can I request a quote or estimate?',
     answer:
-      'We maintain 24/7 availability for project inquiries. Call (925) 207-5796 anytime or submit the estimate form below for a prompt response.',
+      'Call (925) 207-5796 or submit the estimate form on this page with your project details for a prompt response.',
   },
 ];

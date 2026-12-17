@@ -3,7 +3,7 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Clock,
+  MapPin,
   Phone,
   ShieldCheck,
   Zap,
@@ -20,7 +20,7 @@ interface HeroSectionProps {
   onScrollToSection: (sectionId: string) => void;
 }
 
-const HIGHLIGHT_ICONS = [ShieldCheck, Zap, Clock];
+const HIGHLIGHT_ICONS = [ShieldCheck, Zap, MapPin];
 const AUTOPLAY_INTERVAL_MS = 4000;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -217,7 +217,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               href={COMPANY_INFO.phoneHref}
               className="text-xs font-medium tracking-[0.12em] uppercase text-[#105C97] hover:text-[#0E2C50] transition-colors"
             >
-              Call 24/7: {COMPANY_INFO.phoneDisplay}
+              Call: {COMPANY_INFO.phoneDisplay}
             </a>
           </div>
 

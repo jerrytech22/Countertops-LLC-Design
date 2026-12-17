@@ -46,7 +46,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
             href={COMPANY_INFO.phoneHref}
             className="text-sm font-medium text-[#D3C7B6] hover:text-[#FFFFFF] transition-colors tabular-nums"
           >
-            Call 24/7: {COMPANY_INFO.phoneDisplay}
+            Call Us: {COMPANY_INFO.phoneDisplay}
           </a>
         </div>
 

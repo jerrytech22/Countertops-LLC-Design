@@ -20,7 +20,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 }) => {
   return (
     <>
-      {/* What We Offer — 3 Core Services */}
+      {/* What We Offer — 3 Core Services with Matched Photographs */}
       <section
         id="services-section"
         className="bg-[#FFFFFF] py-14 sm:py-20 px-5 sm:px-8 border-b border-[#A7A6A7]/40"
@@ -44,38 +44,51 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             {CORE_SERVICES.map((service, idx) => {
               const Icon = SERVICE_ICONS[idx];
               return (
-                <div
+                <article
                   key={service.id}
-                  className="bg-[#F5F5F3] border border-[#A7A6A7]/45 rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#105C97] transition-colors duration-200"
+                  className="group bg-[#F5F5F3] border border-[#A7A6A7]/45 rounded-lg overflow-hidden flex flex-col justify-between hover:border-[#105C97] transition-colors duration-200 shadow-sm"
                 >
                   <div>
-                    <div className="w-11 h-11 rounded-md bg-[#0E2C50] text-[#D3C7B6] flex items-center justify-center mb-5">
-                      <Icon className="w-5 h-5" />
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0E2C50]/10 border-b border-[#A7A6A7]/30">
+                      <StoneImage
+                        src={service.image}
+                        alt={service.alt}
+                        objectPosition={service.objectPosition}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3 w-9 h-9 rounded-md bg-[#0E2C50]/90 text-[#D3C7B6] flex items-center justify-center shadow-sm">
+                        <Icon className="w-4 h-4" />
+                      </div>
                     </div>
-                    <h3 className="font-serif-luxury text-2xl font-semibold text-[#0E2C50] mb-2.5">
-                      {service.title}
-                    </h3>
-                    <p className="text-sm text-[#111B29]/85 leading-relaxed">
-                      {service.description}
-                    </p>
+
+                    <div className="p-6 pb-4">
+                      <h3 className="font-serif-luxury text-2xl font-semibold text-[#0E2C50] mb-2.5">
+                        {service.title}
+                      </h3>
+                      <p className="text-sm text-[#111B29]/85 leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onRequestEstimateForSpace(service.title)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.1em] uppercase text-[#105C97] hover:text-[#0E2C50] transition-colors self-start"
-                  >
-                    <span>Inquire About {service.title}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                  <div className="px-6 pb-6 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => onRequestEstimateForSpace(service.title)}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.1em] uppercase text-[#105C97] hover:text-[#0E2C50] transition-colors"
+                    >
+                      <span>Inquire About {service.title}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </article>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Fabrication & Installation — 9 Application Spaces with Project Photos */}
+      {/* Fabrication & Installation — 9 Application Spaces with Heading-Matched Photographs */}
       <section className="bg-[#F5F5F3] py-14 sm:py-20 px-5 sm:px-8 border-b border-[#A7A6A7]/40">
         <div className="max-w-[1280px] mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">

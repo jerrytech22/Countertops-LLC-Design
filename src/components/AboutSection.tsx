@@ -23,7 +23,7 @@ export const AboutSection: React.FC = () => {
               About DL Countertops
             </p>
             <h2 className="font-serif-luxury text-3xl sm:text-4xl font-semibold text-[#0E2C50] mb-4">
-              Experience You Can Count On
+              Craftsmanship You Can Count On
             </h2>
 
             <p className="text-base text-[#111B29] leading-relaxed mb-6">
@@ -81,7 +81,7 @@ export const AboutSection: React.FC = () => {
         </div>
       </section>
 
-      {/* Why Choose Us & Verified Statistics + Meet Our Team */}
+      {/* Why Choose Us & Service Scope + Meet Our Team */}
       <section className="bg-[#0E2C50] text-[#FFFFFF] py-14 sm:py-20 px-5 sm:px-8 border-b border-[#105C97]/50">
         <div className="max-w-[1280px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -91,12 +91,12 @@ export const AboutSection: React.FC = () => {
                 Why Choose Us
               </p>
               <h2 className="font-serif-luxury text-3xl sm:text-4xl font-semibold text-[#FFFFFF] mb-4">
-                Experience, Reliability &amp; Quality Workmanship
+                Precision, Reliability &amp; Quality Workmanship
               </h2>
               <p className="text-base text-[#F5F5F3]/85 leading-relaxed mb-8">
-                With 18 years of industry experience, DL Countertops LLC brings
-                dependable service, attentive project handling, and quality
-                workmanship to help deliver results customers can appreciate.
+                DL Countertops LLC brings dependable service, attentive project
+                handling, and quality workmanship to help deliver finished
+                countertops customers can appreciate.
               </p>
 
               {/* Meet Our Team */}
@@ -108,9 +108,9 @@ export const AboutSection: React.FC = () => {
                   The People Behind Our Craftsmanship
                 </h3>
                 <p className="text-sm sm:text-base text-[#F5F5F3]/85 leading-relaxed">
-                  Our team brings hands-on experience, attention to detail, and
-                  a commitment to delivering dependable countertop services from
-                  start to finish.
+                  Our team brings skilled craftsmanship, attention to detail,
+                  and a commitment to delivering dependable countertop services
+                  from start to finish.
                 </p>
               </div>
             </div>

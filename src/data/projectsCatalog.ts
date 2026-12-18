@@ -138,12 +138,11 @@ export const ABOUT_BULLETS = [
   'Serving Three Bay Area Counties',
 ];
 
-export const WHY_CHOOSE_STATS = [
-  { value: '3', label: 'Core Services' },
-  { value: '6', label: 'Stone Materials' },
-  { value: '9', label: 'Project Spaces' },
-  { value: '3', label: 'Counties Served' },
-];
+export const WHY_CHOOSE_IMAGE = {
+  src: getPublicAssetUrl('assets/aistudio/677576886031_36dedb71.jpg'),
+  alt: 'Close view of a precision mitered waterfall stone kitchen island crafted by DL Countertops LLC',
+  caption: 'Precision mitered waterfall island craftsmanship',
+};
 
 export const FABRICATION_SPACES: FabricationSpaceItem[] = [
   {

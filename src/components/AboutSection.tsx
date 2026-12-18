@@ -4,7 +4,7 @@ import {
   ABOUT_BULLETS,
   FABRICATED_MATERIALS,
   SHOP_FABRICATION_IMAGE,
-  WHY_CHOOSE_STATS,
+  WHY_CHOOSE_IMAGE,
 } from '../data/projectsCatalog';
 import { StoneImage } from './StoneImage';
 
@@ -84,7 +84,7 @@ export const AboutSection: React.FC = () => {
       {/* Why Choose Us & Service Scope + Meet Our Team */}
       <section className="bg-[#0E2C50] text-[#FFFFFF] py-14 sm:py-20 px-5 sm:px-8 border-b border-[#105C97]/50">
         <div className="max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Why Choose Us Copy */}
             <div className="lg:col-span-6">
               <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-[#D3C7B6] mb-2">
@@ -115,21 +115,20 @@ export const AboutSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Column: 4 Metrics Grid */}
-            <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-              {WHY_CHOOSE_STATS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="bg-[#111B29]/55 border border-[#D3C7B6]/30 rounded-lg p-6 sm:p-8 flex flex-col justify-between"
-                >
-                  <p className="font-serif-luxury text-4xl sm:text-5xl font-semibold text-[#D3C7B6] tabular-nums mb-2">
-                    {stat.value}
-                  </p>
-                  <p className="text-xs sm:text-sm font-medium tracking-[0.06em] uppercase text-[#F5F5F3]">
-                    {stat.label}
-                  </p>
+            {/* Right Column: Featured Craftsmanship Image */}
+            <div className="lg:col-span-6">
+              <figure className="bg-[#111B29]/55 border border-[#D3C7B6]/30 rounded-lg p-2.5 shadow-lg">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#111B29]">
+                  <StoneImage
+                    src={WHY_CHOOSE_IMAGE.src}
+                    alt={WHY_CHOOSE_IMAGE.alt}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-              ))}
+                <figcaption className="pt-2.5 px-1 text-xs text-[#D3C7B6]/90">
+                  {WHY_CHOOSE_IMAGE.caption}
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
